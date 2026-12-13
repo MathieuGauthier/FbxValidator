@@ -26,14 +26,18 @@ Avant l'ouverture de MAYA
 
 # Utilisation
 
-1. Clique sur le bouton **FBX** de l'onglet **FbxValidator**.
+1. Clique sur le bouton **FBX Validator** de l'onglet **FbxValidator**.
 
 2. Choisis un FBX avec **Parcourir** puis **Importer**, ou clique sur
    **Passer l'import** pour utiliser un objet déjà dans Maya.
 
 3. Sélectionne un ou plusieurs objets, coche les vérifications voulues et
    clique sur **Valider la sélection** (ou coche **Validation en direct**).
-   ✅ veut dire conforme, ❌ veut dire non conforme.
+
+   > Note : cocher **Validation en direct** signifie que chaque changement sera automatique vérifié et validé en temps réel.
+   > ✅ veut dire conforme, ❌ veut dire non conforme.
+   >
+   >**Important** : cet outil oblige un prefix et un suffix.
    
 4. Corrige avec **Appliquer le nommage** ou **Geler le scale**.
    Un seul **CTRL+Z** annule chaque correction.
