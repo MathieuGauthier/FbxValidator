@@ -31,7 +31,7 @@ def add_shelf():
         parent=SHELF_NAME,
         label="FBX Validator",
         annotation="Ouvrir FBX Validator",
-        image1="fbx_validator.png",
+        image1="FbxValidator.png",
         sourceType="python",
         command=BUTTON_COMMAND,
     )
