@@ -19,6 +19,16 @@ def get_maya_main_window():
     pointer = omui.MQtUtil.mainWindow()
     return wrapInstance(int(pointer), QWidget)
 
+def center_on_maya(window):
+    # Centre la fenêtre sur la fenêtre principale de Maya
+    # adjustSize donne à la fenêtre sa taille réelle avant de la déplacer
+    window.adjustSize()
+
+    maya_center = window.parent().geometry().center()
+    x = maya_center.x() - window.width() // 2
+    y = maya_center.y() - window.height() // 2
+    window.move(x, y)
+
 
 # ---------------- Fenêtre d'import ----------------
 
@@ -36,6 +46,7 @@ class ImportWindow(QWidget):
         self.on_skipped = on_skipped
 
         self.build_ui()
+        center_on_maya(self)
 
     def build_ui(self):
         layout = QVBoxLayout(self)
@@ -102,7 +113,7 @@ class ToolWindow(QWidget):
         self.setWindowFlags(Qt.Tool)
         self.setWindowTitle("FbxValidator")
         self.setMinimumWidth(420)
-
+        
         # Fonctions à appeler (fournies par le main)
         self.on_validate = on_validate
         self.on_apply = on_apply
@@ -113,6 +124,7 @@ class ToolWindow(QWidget):
         # Numéros des scriptJobs actifs (pour les supprimer à la fermeture)
         self.job_ids = []
         self.build_ui()
+        center_on_maya(self)
         self.connect_live_signals()
 
     def build_ui(self):
