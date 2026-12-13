@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 from shiboken6 import wrapInstance
-
+from fbx_validator import importer
 
 # ---------------- Outils communs ----------------
 

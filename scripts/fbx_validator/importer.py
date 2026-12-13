@@ -15,7 +15,7 @@ def load_fbx_plugin():
 
 def import_fbx(file_path):
     
-    #Importe un FBX et retourne la liste des transforms importés.
+    # Importe un FBX et retourne la liste des transforms importés.
     # Lève ValueError si le fichier est invalide,
     # et RuntimeError si l'import échoue dans Maya.
     
