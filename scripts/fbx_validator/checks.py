@@ -5,14 +5,21 @@ from maya import cmds
 
 # ---------------- Outils de lecture ----------------
 
+def get_selected_transforms():
+    # Retourne tous les objets sélectionnés (meshes, groupes, etc.)
+    return cmds.ls(selection=True, transforms=True)
+
+
+def is_mesh(obj):
+    # Un mesh a une "shape" de type mesh sous son transform (un groupe n'en a pas)
+    return bool(cmds.listRelatives(obj, shapes=True, type="mesh"))
+
+
 def get_selected_meshes():
     # Retourne la liste des meshes sélectionnés (liste vide si rien)
-    selection = cmds.ls(selection=True, transforms=True)
     meshes = []
-    for obj in selection:
-        # Un mesh a une "shape" de type mesh sous son transform
-        shapes = cmds.listRelatives(obj, shapes=True, type="mesh")
-        if shapes:
+    for obj in get_selected_transforms():
+        if is_mesh(obj):
             meshes.append(obj)
     return meshes
 

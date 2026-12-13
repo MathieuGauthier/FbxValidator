@@ -12,6 +12,12 @@ def get_meshes():
         raise ValueError("Sélectionne au moins un mesh dans la scène.")
     return meshes
 
+def get_transforms():
+    # Retourne tous les objets sélectionnés (meshes et groupes), ou lève une erreur
+    objects = checks.get_selected_transforms()
+    if not objects:
+        raise ValueError("Sélectionne au moins un objet dans la scène.")
+    return objects
 
 def select_nodes(nodes):
     # Sélectionne les objets (utilisé après l'import)
@@ -20,10 +26,8 @@ def select_nodes(nodes):
 # ---------------- Validation ----------------
 
 def run_validation(settings):
-    # Lance les vérifications cochées sur chaque mesh sélectionné
-    meshes = checks.get_selected_meshes()
-    if not meshes:
-        raise ValueError("Sélectionne au moins un mesh dans la scène.")
+    # Lance les vérifications cochées sur chaque objet sélectionné
+    objects = get_transforms()
 
     if not (settings["vertex"] or settings["ngons"] or settings["scale"] or settings["name"]):
         raise ValueError("Coche au moins une vérification.")
@@ -32,25 +36,33 @@ def run_validation(settings):
         raise ValueError("Pour vérifier le nom, entre un préfixe ou un suffixe.")
 
     results = []
-    for mesh in meshes:
-        if settings["vertex"]:
-            results.append((mesh, checks.check_vertex_count(mesh, settings["max_vertices"])))
-        if settings["ngons"]:
-            results.append((mesh, checks.check_ngons(mesh)))
-        if settings["scale"]:
-            results.append((mesh, checks.check_scale(mesh)))
+    for obj in objects:
+        # Ces vérifications ont besoin de géométrie : seulement pour les meshes
+        if checks.is_mesh(obj):
+            if settings["vertex"]:
+                results.append((obj, checks.check_vertex_count(obj, settings["max_vertices"])))
+            if settings["ngons"]:
+                results.append((obj, checks.check_ngons(obj)))
+            if settings["scale"]:
+                results.append((obj, checks.check_scale(obj)))
+
+        # Le nom se vérifie sur tous les objets, groupes compris
         if settings["name"]:
-            results.append((mesh, checks.check_name(mesh, settings["prefix"], settings["suffix"])))
+            results.append((obj, checks.check_name(obj, settings["prefix"], settings["suffix"])))
+
+    if not results:
+        raise ValueError(
+            "Ces vérifications ne s'appliquent pas aux groupes. "
+            "Sélectionne un mesh, ou coche la vérification du nom."
+        )
     return results
 
 
 # ---------------- Nommage et couleur ----------------
 
 def run_naming(settings):
-    # Renomme les meshes sélectionnés et les colore si demandé
-    meshes = checks.get_selected_meshes()
-    if not meshes:
-        raise ValueError("Sélectionne au moins un mesh dans la scène.")
+    # Renomme les objets sélectionnés (meshes et groupes) et les colore si demandé
+    objects = get_transforms()
 
     color = None
     if settings["use_color"]:
@@ -60,7 +72,7 @@ def run_naming(settings):
         raise ValueError("Entre un nom, un préfixe, un suffixe ou coche la couleur.")
 
     return fixes.apply_naming(
-        meshes, settings["new_name"], settings["prefix"], settings["suffix"],
+        objects, settings["new_name"], settings["prefix"], settings["suffix"],
         color, settings["numbering"],
     )
 
